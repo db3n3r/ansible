@@ -9,8 +9,14 @@
     copy:
       src: haproxy.cfg
       dest: /etc/haproxy/haproxy.cfg
-  - name: garantindo recarregamento do HAPROXY
+    notify: Reiniciar HAPROXY
+  - name: Garantindo inicialização do HAPROXY
+    service:
+      name: haproxy
+      state: started
+      enabled: yes
+  handlers:
+  - name: Reiniciar HAPROXY
     service:
       name: haproxy
       state: restarted
-      enabled: yes
