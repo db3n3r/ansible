@@ -1,14 +1,14 @@
 - hosts: balancer
   become: yes
-  tasks: 
-  - name: farantindo HPROXY
+  tasks:
+  - name: Garantindo HAPROXY
     package:
       name: haproxy
       state: present
-  -name: Garantindo configuração
-   copy:
-     src: haproxy.cfg
-     dest:/etc/haproxy/haproxy.cfg
+  - name: Garantindo configuração
+    copy:
+      src: haproxy.cfg
+      dest: /etc/haproxy/haproxy.cfg
   - name: garantindo recarregamento do HAPROXY
     service:
       name: haproxy
